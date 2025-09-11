@@ -1,11 +1,8 @@
 import axios from 'axios';
-
-// const SERVER_URL = 'https://millions-screeching-vulture.mastra.cloud/api/agents/weatherAgent/stream';
-
-const SERVER_URL='http://localhost:4000/api';
+const baseUrl = import.meta.env.VITE_BASE_URL;
 
 const instance = axios.create({
-  baseURL: SERVER_URL,
+  baseURL: baseUrl,
   headers: {
     'Content-Type': 'application/json',
     'Accept': '*/*',
@@ -13,7 +10,7 @@ const instance = axios.create({
     'Connection': 'keep-alive',
     'x-mastra-dev-playground': 'true',
   },
-  responseType: 'stream', // Required for streaming API
+  responseType: 'stream',
 });
 
 const axiosInstances = {
