@@ -116,7 +116,7 @@ const Home: React.FC = () => {
       </main>
 
       <footer
-        className={`fixed bottom-0 left-0 w-full p-2  pb-5 ${
+        className={`fixed bottom-0 left-0 w-full p-2  xs:pb-5 ${
           isDarkMode ? "bg-gray-900" : "bg-white"
         }  md:pl-8 md:pr-8`}
       >
