@@ -4,27 +4,28 @@ import type { Message } from "../interfaces/weatherAgentServiceInterface";
 import ChatMessage from "../components/ChatMessage";
 import { useChat } from "../hooks/useChat";
 import { Icons } from "../assets/icons";
-
-
-const THREAD_ID = "1234";
+import { THREAD_ID } from "../utils/Constant";
 
 const Home: React.FC = () => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
-  const chatRef = useRef<HTMLDivElement>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+
   const { isDarkMode, toggleTheme } = useContext(ThemeContext);
 
-  const { sendMessage, isLoading, error } = useChat({
+  const { sendMessage, isLoading, error, clearError } = useChat({
     threadId: THREAD_ID,
     messages,
     setMessages,
   });
 
   useEffect(() => {
-    if (chatRef.current) {
-      chatRef.current.scrollTop = chatRef.current.scrollHeight;
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (!isLoading) {
+      inputRef.current?.focus();
     }
-  }, [messages]);
+  }, [messages, error, isLoading]);
 
   const handleSend = async () => {
     if (!input.trim() || isLoading) return;
@@ -45,7 +46,7 @@ const Home: React.FC = () => {
       e.preventDefault();
       handleSend();
     }
-   
+
     if (e.key === "Enter" && e.shiftKey) {
       setInput((prev) => prev + "\n");
     }
@@ -53,8 +54,10 @@ const Home: React.FC = () => {
 
   const clearChat = () => {
     setMessages([]);
+    clearError();
+    inputRef.current?.focus();
+    setInput("");
   };
-
 
   return (
     <div
@@ -62,44 +65,36 @@ const Home: React.FC = () => {
         isDarkMode ? "bg-gray-900 text-white" : "bg-white text-gray-900"
       }`}
     >
-     
       <header
         className={`fixed top-0 left-0 w-full z-10 p-4 ${
           isDarkMode ? "bg-gray-900" : "bg-white"
         } flex items-center md:p-6`}
       >
-       
-        <div className="flex items-center justify-end  space-x-2 md:space-x-4 w-full">
+        <div className="flex items-center justify-end space-x-2 md:space-x-4 w-full">
           <button
             onClick={toggleTheme}
-            className={`px-3 py-1 rounded  ${
+            className={`px-3 py-1 rounded ${
               isDarkMode ? "text-white" : "text-black"
             } text-md md:text-base flex items-center justify-center cursor-pointer`}
             aria-label="Toggle theme"
-
           >
             {isDarkMode ? <Icons.Moon size={20} /> : <Icons.Sun size={20} />}
           </button>
           <button
             onClick={clearChat}
-            className="px-3 py-1 rounded  text-red-500   text-sm md:text-base flex items-center justify-center cursor-pointer"
+            className="px-3 py-1 rounded text-red-500 text-sm md:text-base flex items-center justify-center cursor-pointer"
             aria-label="Clear chat"
-          
           >
             <Icons.Trash size={20} />
           </button>
-      
         </div>
       </header>
 
-    
-      <main
-        className="flex-1 overflow-y-auto p-4 pt-20 pb-20 md:p-6 md:pt-24 md:pb-15"
-        ref={chatRef}
-      >
+      <main className="flex-1 overflow-y-auto p-4 pt-20 pb-20 md:p-6 md:pt-24 md:pb-20">
         {messages.map((msg, index) => (
           <ChatMessage key={index} message={msg} />
         ))}
+        <div ref={messagesEndRef} />
         {isLoading && (
           <div
             className={`flex justify-start mb-4 animate-pulse ${
@@ -116,13 +111,12 @@ const Home: React.FC = () => {
           </div>
         )}
         {error && (
-          <div className="text-red-500 text-center mb-4">Error: {error}</div>
+          <div className="text-red-500 text-center mb-20">Error: {error}</div>
         )}
       </main>
 
-     
       <footer
-        className={`fixed bottom-0 left-0 w-full p-2   ${
+        className={`fixed bottom-3 left-0 w-full p-2 ${
           isDarkMode ? "bg-gray-900" : "bg-white"
         }  md:pl-8 md:pr-8`}
       >
@@ -134,6 +128,7 @@ const Home: React.FC = () => {
           } overflow-hidden`}
         >
           <textarea
+            ref={inputRef}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}

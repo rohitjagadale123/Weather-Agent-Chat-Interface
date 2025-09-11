@@ -1,69 +1,24 @@
-# React + TypeScript + Vite
+# Weather-Agent Chat Interface
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + TypeScript based chat interface for interacting with a weather agent.  
+Supports streaming responses, auto-scrolling, error handling, theme toggle, and keyboard interaction.
 
-Currently, two official plugins are available:
+## Libraries / Tools Used
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **React** — for building the UI.  
+- **TypeScript** — for type safety.  
+- **Vite** — dev server / build tool.  
+- **Tailwind CSS** — for styling.  
+- **React Icons** — for iconography.  
+- **@tanstack/react-query** — for managing asynchronous data, mutation state, loading, error.  
+- **Axios** (or custom fetch / streaming service) — for HTTP / network requests.  
+- **Jest** & **@testing-library/react** / **user-event** etc — for writing unit / integration tests.  
+- **ESLint** — for linting / code style. 
 
-## Expanding the ESLint configuration
+Some of the features implemented:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- Chat messages show in a scrollable container. Auto-scrolls to latest message when a new one arrives.  
+- Input textarea autofocuses when response completes or error occurs.  
+- Clear chat button clears both messages *and* error state.  
+- Theme toggle (light / dark mode) using a context.  
+- Keyboard handling: `Enter` to send (unless `Shift + Enter` to insert newline).  

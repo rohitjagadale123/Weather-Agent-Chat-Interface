@@ -6,7 +6,6 @@ import type {
   UseChatProps,
   WeatherAgentPayload,
 } from "../interfaces/weatherAgentServiceInterface";
-
 export const useChat = ({ threadId, messages, setMessages }: UseChatProps) => {
   const mutation = useMutation<Message, Error, string>({
     mutationFn: async () => {
@@ -27,9 +26,7 @@ export const useChat = ({ threadId, messages, setMessages }: UseChatProps) => {
 
       const stream = await sendWeatherAgentMessage(payload);
 
-     
-      
-       if (!stream) {
+      if (!stream) {
         throw new Error("No response from the server. Please try again later.");
       }
 
@@ -74,7 +71,7 @@ export const useChat = ({ threadId, messages, setMessages }: UseChatProps) => {
         timestamp: new Date(),
       };
     },
-    onError: (error:Error) => {
+    onError: (error: Error) => {
       console.log("error:", error);
       console.error("Mutation error:", error);
     },
@@ -91,9 +88,14 @@ export const useChat = ({ threadId, messages, setMessages }: UseChatProps) => {
     [mutation]
   );
 
+  const clearError = useCallback(() => {
+    mutation.reset();
+  }, [mutation]);
+
   return {
     sendMessage,
     isLoading: mutation.isPending,
     error: mutation.error?.message || null,
+    clearError:clearError
   };
 };
