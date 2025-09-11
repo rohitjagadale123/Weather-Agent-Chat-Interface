@@ -19,3 +19,5 @@ Setup & Running Locally
 3. Install dependencies: `npm install` or `yarn install`
 4. Start the development server: `npm run dev` or `yarn dev`
 5. Open your browser and go to `http://localhost:5173` to see the application running
+
+live url: https://weather-agent-chat-interface.vercel.app/
