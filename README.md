@@ -1,24 +1,21 @@
 # Weather-Agent Chat Interface
 
-A React + TypeScript based chat interface for interacting with a weather agent.  
-Supports streaming responses, auto-scrolling, error handling, theme toggle, and keyboard interaction.
+Libraries / Tools Used
 
-## Libraries / Tools Used
+React — for building the UI.  
+TypeScript — for type safety.  
+Vite — dev server / build tool.  
+Tailwind CSS— for styling.  
+React Icons— for iconography.  
+@tanstack/react-query — for managing asynchronous data, mutation state, loading, error.  
+Axios (or custom fetch / streaming service) — for HTTP / network requests.  
+Jest & @testing-library/react / user-event etc — for writing unit / integration tests.  
+ESLint — for linting / code style. 
 
-- **React** — for building the UI.  
-- **TypeScript** — for type safety.  
-- **Vite** — dev server / build tool.  
-- **Tailwind CSS** — for styling.  
-- **React Icons** — for iconography.  
-- **@tanstack/react-query** — for managing asynchronous data, mutation state, loading, error.  
-- **Axios** (or custom fetch / streaming service) — for HTTP / network requests.  
-- **Jest** & **@testing-library/react** / **user-event** etc — for writing unit / integration tests.  
-- **ESLint** — for linting / code style. 
+Setup & Running Locally
 
-Some of the features implemented:
-
-- Chat messages show in a scrollable container. Auto-scrolls to latest message when a new one arrives.  
-- Input textarea autofocuses when response completes or error occurs.  
-- Clear chat button clears both messages *and* error state.  
-- Theme toggle (light / dark mode) using a context.  
-- Keyboard handling: `Enter` to send (unless `Shift + Enter` to insert newline).  
+1. Clone the repository: `git clone <repository-url>`
+2. Navigate to the project directory: `cd weather-agent-chat-interface`
+3. Install dependencies: `npm install` or `yarn install`
+4. Start the development server: `npm run dev` or `yarn dev`
+5. Open your browser and go to `http://localhost:5173` to see the application running
